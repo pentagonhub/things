@@ -1,19 +1,29 @@
 # PentagonHub Things V5 installation guide
 
-Use this guide for the V5 test release on Home Assistant (HA) 2026.4.4 or later. The first example creates two virtual switches and an interval schedule without touching any physical device. Run it on a clean test instance. If Things is already installed, read [Storage and rollback](#storage-and-rollback) before changing the installation.
+Use this guide to install V5 on Home Assistant (HA) 2026.4.4 or later. The first example creates two virtual switches and a weekly schedule without touching any physical device. If Things is already installed, read [Storage and rollback](#storage-and-rollback) before changing the installation.
 
 ## Install the integration
 
-Choose one installation method. The integration and Lovelace card ship together in the same version.
+Choose one method. The integration and Lovelace card ship together. Here `/config` means the HA configuration directory, wherever your installation mounts it. Keep model YAML and images outside the component directory.
 
-- **HACS trial.** Add [pentagonhub/things](https://github.com/pentagonhub/things) as a [custom repository](https://www.hacs.xyz/docs/faq/custom_repositories/) of type **Integration**. Choose the exact V5 test tag in the available versions, enabling pre-releases if needed. Check the version before downloading. If HACS cannot register the repository or list the candidate, record the HACS version and error for the trial. Use the manual method on a separate fresh installation for independent testing.
-- **Manual trial.** Download the matching ZIP from [Releases](https://github.com/pentagonhub/things/releases). Find `custom_components/pentagonhub_things/` inside it, possibly under an outer GitHub directory. Copy **only that folder** into `/config/custom_components/`. Check that `/config/custom_components/pentagonhub_things/manifest.json` and `frontend/pentagonhub-things.js` exist in the component. Keep YAML and images outside this directory.
+### HACS
 
-Restart HA. Here `/config` means the HA configuration directory, wherever your installation mounts it.
+1. In HACS open [Custom repositories](https://www.hacs.xyz/docs/faq/custom_repositories/). Add `https://github.com/pentagonhub/things` with type **Integration**.
+2. Find **PentagonHub Things**, open its page and select **Download**. If HACS offers a version list, select the desired release.
+3. If the dialog shows only a commit hash, HACS is offering a repository snapshot. To install an exact version, use the ZIP from that release instead. If you accept the snapshot, check its installed version as described below.
+
+### Manual installation
+
+1. Download `pentagonhub-things-<version>.zip` from the selected [GitHub release](https://github.com/pentagonhub/things/releases).
+2. Extract `custom_components/pentagonhub_things/` and copy **only the `pentagonhub_things` folder** into `/config/custom_components/`.
+
+### Verify and restart
+
+For either method, check `version` in `/config/custom_components/pentagonhub_things/manifest.json` and confirm that `frontend/pentagonhub-things.js` exists beside the manifest inside the component. Restart HA before adding the integration.
 
 ## First model
 
-1. Copy the raw contents of [start.yaml](../examples/v5/start.yaml) into `/config/pentagonhub_things/model.yaml`. Save it as UTF-8. Keep the indentation and the quotes around times.
+1. Create `/config/pentagonhub_things/` and save the raw contents of [start.yaml](../examples/v5/start.yaml) there as `model.yaml` in UTF-8. Keep the indentation and the quotes around times.
 2. As an administrator open **Settings → Devices & services → Add integration → PentagonHub Things**. Enter `pentagonhub_things/model.yaml` relative to the configuration directory. An unexpected prompt to replace stored data means this instance already has Things data. Cancel and check the backup.
 3. Check that the integration loads. One configuration entry owns all the sites on this HA server. Add sites to the YAML file and reconfigure that entry.
 4. Add the card below. In **Office**, **Working hours** follows **Office hours**. Monday through Friday it is on from 08:00 to 18:00 with a break from 12:00 to 13:00. Check the HA time zone before comparing the result with a phone.
@@ -47,7 +57,7 @@ Add `point: [2, 1]` beside `name` under `desk_lamp`. Coordinates use metres from
 
 ## Model structure
 
-Use `schema_version: 6` at the root. Each linked example is a complete alternative model. Start with a fresh entry for each independent trial or review the effects of replacing a model before applying it.
+Use `schema_version: 6` at the root. Each linked example is a complete alternative model. Review the effects of replacing a model before applying it to an existing entry.
 
 | Key | Installer decision |
 | --- | --- |
@@ -81,7 +91,9 @@ Back up the working YAML. Edit the model, then use **Reconfigure** on the existi
 
 ## Storage and rollback
 
-**There is no automatic migration of old schedules.** V5 interval models use YAML schema 6 and Things storage version 2. The earlier point schedules used schema 5 and storage version 1. Changing a version number cannot convert the data. V4 and V5 use the same HA domain and cannot run side by side on one instance.
+**Back up HA before updating Things.** V5 interval models use YAML schema 6 and Things storage version 2. For an existing installation with this format, keep the configuration entry, model and storage in place. After updating and restarting, verify the dashboard, schedules and access grants before enabling equipment. If prompted to replace stored data unexpectedly, cancel.
+
+**Moving from V4 or an older schedule format requires a separate transition.** V4 and V5 share one HA domain and cannot run side by side on one instance. Earlier point schedules used YAML schema 5 and storage version 1. Changing a version number cannot convert the data. There is no automatic migration of old schedules or grants. Follow these steps for an incompatible installation.
 
 1. Before a transition take a full restorable HA backup, including the previous component, configuration, Things storage and dashboard resources. Separately record assignments, user-created schedules and grants for **every** site.
 2. Prepare the new YAML and recreate system schedules as interval programs. Verify on an isolated installation with test endpoints. Reconfigure is for applying a compatible model. Startup, a reload or failed validation cannot migrate an old storage document.
