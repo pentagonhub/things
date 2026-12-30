@@ -1,0 +1,48 @@
+# This example can switch a light on setup. Use a test light only.
+schema_version: 6
+sites:
+  home:
+    name: Home
+    groups:
+      lighting: {name: Lighting}
+    indicators:
+      requested:
+        label: Requested
+        icon: mdi:lightbulb-outline
+        expr: "{{ report.requested }}"
+        states:
+          true: {icon: mdi:lightbulb, color: orange}
+          false: {color: grey}
+      lights_on:
+        label: Any light on
+        icon: mdi:lightbulb
+        expr: '{{ reports | readings("actual") | known | any }}'
+    spaces:
+      office:
+        name: Office
+        things:
+          desk_lamp:
+            name: Desk lamp
+            groups: [lighting]
+            children: {control: light.example_desk}
+            marker: {indicators: [requested]}
+            local:
+              light:
+                domain: light
+                name: Desk light
+                capabilities_from: children.control
+                fields:
+                  is_on: {initial: false}
+              actual:
+                domain: binary_sensor
+                name: Reported power
+                expr: "{{ children.control.is_on }}"
+            commands:
+              control:
+                is_on:
+                  expr: "{{ local.light.is_on }}"
+                  on_mismatch: report
+            report:
+              requested: {expr: "{{ local.light.is_on }}"}
+              actual: {expr: "{{ local.actual }}"}
+              problem: {expr: "{{ not children.control.available or commands.control.is_on.problem }}"}

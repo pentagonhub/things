@@ -1,0 +1,38 @@
+# Replace the two sensor IDs with numeric temperature sensors in degrees Celsius.
+schema_version: 6
+profiles:
+  things:
+    thermometer:
+      local:
+        temperature:
+          domain: sensor
+          name: Air temperature
+          unit: °C
+          expr: "{{ children.probe.value }}"
+      report:
+        air: {expr: "{{ local.temperature }}"}
+sites:
+  home:
+    name: Home
+    indicators:
+      air:
+        label: Air
+        unit: °C
+        expr: '{{ reports | readings("air") | known | mean }}'
+    things:
+      indoor:
+        name: Hall
+        extends: thermometer
+        children: {probe: sensor.example_hall}
+  cottage:
+    name: Cottage
+    indicators:
+      air:
+        label: Air
+        unit: °C
+        expr: '{{ reports | readings("air") | known | mean }}'
+    things:
+      indoor:
+        name: Kitchen
+        extends: thermometer
+        children: {probe: sensor.example_kitchen}
