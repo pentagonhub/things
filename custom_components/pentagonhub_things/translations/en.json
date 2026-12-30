@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PentagonHub Things",
+        "description": "Enter the model YAML path relative to the Home Assistant configuration directory.",
+        "data": {
+          "path": "Model YAML path"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure PentagonHub Things",
+        "description": "Apply edits to the current YAML file or select another file for this model.",
+        "data": {
+          "path": "Model YAML path"
+        },
+        "submit": "Apply"
+      },
+      "fresh": {
+        "title": "Model maintenance",
+        "description": "Discard {file} and create fresh settings and permissions?",
+        "data": {
+          "confirm": "Confirm"
+        }
+      }
+    },
+    "error": {
+      "invalid_model": "The model could not be loaded. See the Home Assistant log for the file or field.",
+      "invalid_reconfiguration": "The model was not applied. {error}",
+      "model_reload_failed": "Home Assistant could not finish reloading the entry. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This model is already configured.",
+      "reconfigure_successful": "PentagonHub Things configuration applied.",
+      "cancelled": "Cancelled",
+      "changed": "The model or file changed or could not be saved. Review it and try again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Model maintenance",
+        "description": "Clear unused settings in an active site or forget all retained settings for a removed site.",
+        "data": {
+          "operation": "Operation"
+        }
+      },
+      "confirm": {
+        "title": "Model maintenance",
+        "description": "Apply {operation} to {model}? This permanently removes the selected data.",
+        "data": {
+          "confirm": "Confirm"
+        }
+      }
+    },
+    "abort": {
+      "cancelled": "Cancelled",
+      "changed": "The model or file changed or could not be saved. Review it and try again.",
+      "no_unused": "No unused settings."
+    }
+  },
+  "issues": {
+    "settings": {
+      "title": "Settings unavailable",
+      "description": "Storage for {model} could not be verified. Check storage and reload the integration."
+    }
+  },
+  "exceptions": {
+    "rejected": {
+      "message": "Rejected {rejected}. Current mode is {mode}."
+    }
+  }
+}
