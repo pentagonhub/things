@@ -1,0 +1,37 @@
+# No physical devices required. Open Office in the Blocks view.
+schema_version: 6
+sites:
+  home:
+    name: Home
+    schedules:
+      weekdays:
+        name: Office hours
+        type: boolean
+        editor: intervals
+        program:
+          default: false
+          rules:
+            - repeat: {freq: WEEKLY, byday: [MO, TU, WE, TH, FR]}
+              start: "08:00"
+              end: "18:00"
+              value: true
+            - repeat: {freq: WEEKLY, byday: [MO, TU, WE, TH, FR]}
+              start: "12:00"
+              end: "13:00"
+              value: false
+    spaces:
+      office:
+        name: Office
+        local:
+          occupied:
+            domain: switch
+            name: Working hours
+            initial: false
+            schedule: {initial: weekdays}
+          maintenance:
+            domain: switch
+            name: Maintenance
+            initial: false
+            write_access: configure
+        context:
+          work_allowed: {expr: "{{ local.occupied and not local.maintenance }}"}

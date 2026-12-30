@@ -1,0 +1,19 @@
+{
+  "domain": "pentagonhub_things",
+  "name": "PentagonHub Things",
+  "after_dependencies": [
+    "http"
+  ],
+  "codeowners": [
+    "@simprl"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/pentagonhub/things/blob/v0.4.0-rc.6/docs/v5-configuration-guide.md",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/pentagonhub/things/issues",
+  "version": "0.4.0-rc.6"
+}
